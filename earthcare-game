@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>碳循環挑戰遊戲</title>
+<style>
+  body {
+    font-family: "Noto Sans TC", sans-serif;
+    background: #e6f4ea;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 {
+    color: #2b7a4b;
+  }
+  #gameBox {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  button {
+    background: #2b7a4b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.2s;
+  }
+  button:hover {
+    background: #25623d;
+  }
+  .optionBtn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+  }
+  #result {
+    font-size: 22px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🌍 碳循環挑戰遊戲</h1>
+<div id="gameBox">
+  <p id="story">歡迎來到地球！你準備好守護環境、管理碳排放了嗎？</p>
+  <button onclick="startGame()">開始遊戲</button>
+  <div id="options"></div>
+  <div id="result"></div>
+</div>
+
+<script>
+let score = 0;
+let step = 0;
+
+const stages = [
+  {
+    text: "第一關 🌱：你會如何減少日常生活中的碳排放？",
+    options: [
+      { text: "改搭大眾運輸工具", score: 2 },
+      { text: "每天開車通勤", score: -1 },
+      { text: "開始騎腳踏車或步行", score: 3 }
+    ]
+  },
+  {
+    text: "第二關 🌳：你想如何提升碳吸收？",
+    options: [
+      { text: "參加植樹活動", score: 3 },
+      { text: "購買一次性木製用品", score: -2 },
+      { text: "照顧綠色屋頂或盆栽", score: 2 }
+    ]
+  },
+  {
+    text: "第三關 🔄：你會如何參與碳循環？",
+    options: [
+      { text: "支持再生能源發電", score: 3 },
+      { text: "丟棄可回收物品", score: -2 },
+      { text: "改用節能家電", score: 2 }
+    ]
+  }
+];
+
+function startGame() {
+  score = 0;
+  step = 0;
+  document.getElementById("result").innerHTML = "";
+  loadStage();
+}
+
+function loadStage() {
+  if (step >= stages.length) {
+    endGame();
+    return;
+  }
+
+  document.getElementById("story").innerText = stages[step].text;
+
+  const optionsDiv = document.getElementById("options");
+  optionsDiv.innerHTML = "";
+
+  stages[step].options.forEach((opt, index) => {
+    const btn = document.createElement("button");
+    btn.className = "optionBtn";
+    btn.innerText = opt.text;
+    btn.onclick = () => {
+      score += opt.score;
+      step++;
+      loadStage();
+    };
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function endGame() {
+  document.getElementById("story").innerText = "🎉 遊戲結束！你的環境守護分數是：";
+  document.getElementById("options").innerHTML = "";
+
+  let msg = "";
+  if (score >= 7) msg = "🌟 你是環境守護者！地球因你變得更美好。";
+  else if (score >= 3) msg = "👍 做得不錯，但還可以更環保！";
+  else msg = "😥 地球需要你的幫助，我們再努力一次吧！";
+
+  document.getElementById("result").innerText = `總分：${score} 分\n${msg}`;
+}
+</script>
+
+</body>
+</html>
